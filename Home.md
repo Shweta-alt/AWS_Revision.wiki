@@ -1,109 +1,77 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AWS IAM Guide</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-        h1, h2 {
-            text-align: center;
-            color: #333;
-        }
-        .section {
-            margin-bottom: 20px;
-            padding: 10px;
-            background: #f9f9f9;
-            border-radius: 5px;
-        }
-        .code {
-            background: black;
-            color: #00ff00;
-            padding: 10px;
-            border-radius: 5px;
-            overflow-x: auto;
-        }
-        .accordion {
-            background-color: #eee;
-            cursor: pointer;
-            padding: 10px;
-            width: 100%;
-            border: none;
-            text-align: left;
-            outline: none;
-            font-size: 18px;
-            transition: 0.3s;
-        }
-        .active, .accordion:hover {
-            background-color: #ccc;
-        }
-        .panel {
-            padding: 0 10px;
-            display: none;
-            background-color: white;
-            overflow: hidden;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>🚀 AWS IAM Guide</h1>
-        <p>Learn AWS IAM concepts in an interactive and engaging way.</p>
-        
-        <button class="accordion">🔑 Introduction to AWS IAM</button>
-        <div class="panel">
-            <p>AWS IAM (Identity and Access Management) is a security service that helps you manage access to AWS resources.</p>
-        </div>
-        
-        <button class="accordion">🛡️ Authentication vs Authorization</button>
-        <div class="panel">
-            <p><strong>Authentication</strong>: Verifies the identity of a user.</p>
-            <p><strong>Authorization</strong>: Determines what a user can do.</p>
-        </div>
-        
-        <button class="accordion">🛠️ IAM Policy Example</button>
-        <div class="panel">
-            <pre class="code">
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "s3:ListBucket",
-      "Resource": "arn:aws:s3:::my-secure-bucket"
-    }
-  ]
-}
-            </pre>
-        </div>
-    </div>
-    
-    <script>
-        var acc = document.getElementsByClassName("accordion");
-        for (var i = 0; i < acc.length; i++) {
-            acc[i].addEventListener("click", function() {
-                this.classList.toggle("active");
-                var panel = this.nextElementSibling;
-                if (panel.style.display === "block") {
-                    panel.style.display = "none";
-                } else {
-                    panel.style.display = "block";
-                }
-            });
-        }
-    </script>
-</body>
-</html>
+```markdown
+# AWS Identity and Access Management (IAM) Guide
+
+## 📌 Table of Contents
+- [🔍 Introduction to AWS IAM](#-introduction-to-aws-iam)
+- [🔐 Authentication vs Authorization](#-authentication-vs-authorization)
+- [🛠 IAM Components](#-iam-components)
+- [✅ Best Practices](#-best-practices)
+- [💻 Hands-on Practical Implementation](#-hands-on-practical-implementation)
+- [🎭 Scenario-Based Interview Questions](#-scenario-based-interview-questions)
+
+---
+## 🔍 Introduction to AWS IAM
+AWS Identity and Access Management (**IAM**) is a web service that helps you securely control access to AWS resources.
+
+### 🚀 Key Features:
+✔️ Centralized user management  
+✔️ Granular access permissions  
+✔️ Multi-factor authentication (MFA)  
+✔️ Secure access control policies  
+
+---
+## 🔐 Authentication vs Authorization
+- **Authentication** verifies who you are (e.g., logging in with a username and password).  
+- **Authorization** defines what you can do once authenticated (e.g., read or write access to resources).  
+
+---
+## 🛠 IAM Components
+| Component | Description |
+|-----------|------------|
+| **Users** | Individual AWS accounts assigned to people or applications |
+| **Groups** | Collection of users with common permissions |
+| **Roles** | Assignable identities with specific permissions |
+| **Policies** | JSON-based rules that define what actions are allowed or denied |
+
+---
+## ✅ Best Practices
+🔸 Follow the **Principle of Least Privilege**  
+🔸 Enable **MFA** for added security  
+🔸 Regularly review and audit **IAM policies**  
+🔸 Use **IAM Roles** instead of long-term credentials  
+
+---
+## 💻 Hands-on Practical Implementation
+### 🔹 Step 1: Create an IAM User
+```sh
+1. Navigate to the AWS IAM Console
+2. Click on Users → Add User
+3. Assign permissions and policies
+4. Enable MFA for better security
+```
+
+### 🔹 Step 2: Create an IAM Role
+```sh
+1. Go to IAM Roles → Create Role
+2. Select the trusted entity (AWS service or another account)
+3. Attach policies to grant permissions
+```
+
+---
+## 🎭 Scenario-Based Interview Questions
+### Q1: A developer needs temporary access to an S3 bucket. How should you provide access?
+**Solution:** Use **IAM Roles** with an attached policy granting `s3:ListBucket` permission. Assign this role to the developer's session.
+
+### Q2: Your AWS account was compromised. What immediate actions should you take?
+**Solution:**
+```sh
+1. Rotate and revoke compromised credentials
+2. Enable MFA on all accounts
+3. Review CloudTrail logs for suspicious activity
+4. Restrict access using SCPs (Service Control Policies)
+```
+
+---
+## 🏁 Conclusion
+By following best practices and understanding IAM concepts, you can significantly improve the security of your AWS environment. **Happy Learning!** 🚀
+```
